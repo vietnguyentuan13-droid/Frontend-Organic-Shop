@@ -1,0 +1,789 @@
+/* ==========================================================================
+   1. CORE CSS (NỘI DUNG TỪ FILE CODE.CSS GỐC CỦA BẠN)
+   ========================================================================== */
+:root {
+    --primary: #2ecc71;      /* Xanh lá thương hiệu */
+    --primary-dark: #27ae60; /* Xanh lá đậm nhấn */
+    --accent: #f1c40f;       /* Vàng cam bắt mắt */
+    --text-main: #2c3e50;    /* Chữ chính */
+    --text-muted: #7f8c8d;   /* Chữ phụ */
+    --bg-light: #f9fbf9;     /* Nền sáng tươi */
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ==========================================================================
+   2. SPA LAYOUT COMPONENT
+   ========================================================================== */
+.spa-page {
+    display: none; /* Ẩn tất cả các trang mặc định */
+    animation: fadeIn 0.4s ease;
+}
+
+.active-page {
+    display: block; /* Chỉ hiển thị trang có class active-page */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   3. HEADER & NAVIGATION
+   ========================================================================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    background-color: transparent;
+}
+
+/* Class bổ sung khi cuộn chuột hoặc ở các trang con cần nhìn rõ menu */
+.dark-header {
+    background-color: rgba(44, 62, 80, 0.95);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: table;
+    width: 100%;
+    padding: 15px 20px;
+}
+
+.logo {
+    display: table-cell;
+    vertical-align: middle;
+    width: 200px;
+}
+
+.logo a {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--white);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.main-nav {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+}
+
+.nav-list {
+    display: inline-block;
+}
+
+.nav-list li {
+    display: inline-block;
+    margin-left: 25px;
+}
+
+.nav-link {
+    color: var(--white);
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary);
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+.header-icons {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    width: 150px;
+}
+
+.icon-btn {
+    color: var(--white);
+    font-size: 18px;
+    margin-left: 20px;
+    position: relative;
+    cursor: pointer;
+    transition: color 0.3s;
+    background: none;
+    border: none;
+}
+
+.icon-btn:hover {
+    color: var(--primary);
+}
+
+.badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--accent);
+    color: #2c3e50;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 1px 5px;
+    border-radius: 50%;
+}
+
+/* ==========================================================================
+   4. HERO BANNER (TRANG CHỦ)
+   ========================================================================== */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+    height: 100vh;
+    display: table;
+    width: 100%;
+    color: var(--white);
+}
+
+.hero-cell {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-main {
+    display: inline-block;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-main:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+}
+
+/* ==========================================================================
+   5. FEATURE SECTION (TRANG CHỦ)
+   ========================================================================== */
+.section-padding {
+    padding: 80px 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 50px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--primary);
+}
+
+.features-table {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.feature-box {
+    display: table-cell;
+    text-align: center;
+    padding: 30px 20px;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.feature-box:nth-child(2) {
+    margin: 0 20px; /* Lưu ý: table-cell không ăn margin, mô phỏng khoảng cách qua border/padding nếu cần, nhưng tạm giữ nguyên theo form cũ */
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+}
+
+.feature-box i {
+    font-size: 40px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.feature-box h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.feature-box p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   6. INNER PAGES DEFAULT (MÀN HÌNH CHUNG CỦA TRANG CON)
+   ========================================================================== */
+.page-header {
+    background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1506484381205-f7945653044d?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+    padding: 120px 0 60px 0;
+    color: var(--white);
+    text-align: center;
+}
+
+.page-header h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.breadcrumb {
+    font-size: 14px;
+    color: #bdc3c7;
+}
+
+.breadcrumb span {
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   7. GIỚI THIỆU (ABOUT PAGE)
+   ========================================================================== */
+.about-table {
+    display: table;
+    width: 100%;
+}
+
+.about-text, .about-img {
+    display: table-cell;
+    width: 50%;
+    vertical-align: middle;
+    padding: 20px;
+}
+
+.about-text h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.about-text p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.about-img img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* ==========================================================================
+   8. SẢN PHẨM (SHOP PAGE)
+   ========================================================================== */
+.shop-layout {
+    display: table;
+    width: 100%;
+}
+
+.sidebar {
+    display: table-cell;
+    width: 25%;
+    padding-right: 30px;
+    vertical-align: top;
+}
+
+.products-area {
+    display: table-cell;
+    width: 75%;
+    vertical-align: top;
+}
+
+.widget {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.widget-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f1f1f1;
+}
+
+.cate-list li {
+    margin-bottom: 12px;
+}
+
+.cate-link {
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.cate-link:hover, .cate-link.active-cate {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* Grid sản phẩm sử dụng CSS Grid (Hiện tại chia 3 cột) */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background-color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    transition: all 0.3s;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.p-img {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.p-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.product-card:hover .p-img img {
+    transform: scale(1.05);
+}
+
+.p-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--primary);
+    color: var(--white);
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.p-info {
+    padding: 15px;
+    text-align: center;
+}
+
+.p-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.p-price {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.btn-add-cart {
+    width: 100%;
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    color: var(--text-main);
+    padding: 8px 0;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-add-cart:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+/* ==========================================================================
+   9. TIN TỨC (BLOG PAGE)
+   ========================================================================== */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.blog-card {
+    background-color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.b-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.b-info {
+    padding: 20px;
+}
+
+.b-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.b-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.b-desc {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.b-link {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.b-link:hover {
+    color: var(--primary-dark);
+}
+
+/* ==========================================================================
+   10. LIÊN HỆ (CONTACT PAGE)
+   ========================================================================== */
+.contact-table {
+    display: table;
+    width: 100%;
+}
+
+.contact-info, .contact-form-area {
+    display: table-cell;
+    width: 50%;
+    vertical-align: top;
+    padding: 20px;
+}
+
+.info-item {
+    display: table;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.info-icon {
+    display: table-cell;
+    width: 50px;
+    font-size: 24px;
+    color: var(--primary);
+    vertical-align: middle;
+}
+
+.info-text {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.info-text h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.info-text p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+}
+
+/* ==========================================================================
+   11. ĐĂNG NHẬP (LOGIN PAGE)
+   ========================================================================== */
+.login-wrapper {
+    max-width: 450px;
+    margin: 40px auto;
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.login-wrapper h3 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.form-footer span {
+    color: var(--primary);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   12. GIỎ HÀNG (CART PAGE)
+   ========================================================================== */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    margin-bottom: 30px;
+}
+
+.cart-table th, .cart-table td {
+    padding: 15px 20px;
+    text-align: left;
+}
+
+.cart-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    border-bottom: 2px solid #eee;
+}
+
+.cart-table td {
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item-img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 15px;
+}
+
+.qty-input {
+    width: 60px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.cart-summary {
+    display: table;
+    width: 100%;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.summary-cell {
+    display: table-cell;
+    width: 50%;
+    vertical-align: middle;
+}
+
+.summary-cell.text-right {
+    text-align: right;
+}
+
+.total-price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+/* ==========================================================================
+   13. FOOTER COMPONENT
+   ========================================================================== */
+footer {
+    background-color: #2c3e50;
+    color: #bdc3c7;
+    padding: 60px 0 20px 0;
+    margin-top: 80px;
+}
+
+.footer-table {
+    display: table;
+    width: 100%;
+}
+
+.footer-col {
+    display: table-cell;
+    width: 25%;
+    padding: 0 15px;
+}
+
+.footer-col h3 {
+    color: var(--white);
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.footer-col p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.subscribe-form {
+    position: relative;
+    margin-top: 15px;
+}
+
+.subscribe-form input {
+    width: 100%;
+    padding: 12px 40px 12px 15px;
+    border: none;
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    color: var(--white);
+    outline: none;
+}
+
+.subscribe-form button {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    background-color: var(--primary);
+    border: none;
+    color: var(--white);
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    margin-top: 50px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}

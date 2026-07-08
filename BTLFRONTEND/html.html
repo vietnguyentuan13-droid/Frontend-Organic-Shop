@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Green - Toàn Hệ Thống</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="mainHeader">
+        <div class="header-container">
+            <div class="logo">
+                <a onclick="navigateTo('trang-chu')">Eco<span>Green</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a class="nav-link active" data-page="trang-chu" onclick="navigateTo('trang-chu')">Trang Chủ</a></li>
+                    <li><a class="nav-link" data-page="gioi-thieu" onclick="navigateTo('gioi-thieu')">Giới Thiệu</a></li>
+                    <li><a class="nav-link" data-page="san-pham" onclick="navigateTo('san-pham')">Sản Phẩm</a></li>
+                    <li><a class="nav-link" data-page="tin-tuc" onclick="navigateTo('tin-tuc')">Tin Tức</a></li>
+                    <li><a class="nav-link" data-page="lien-he" onclick="navigateTo('lien-he')">Liên Hệ</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <button class="icon-btn" onclick="navigateTo('dang-nhap')"><i class="fa-solid fa-user"></i></button>
+                <button class="icon-btn" onclick="navigateTo('gio-hang')">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="badge">3</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="trang-chu" class="spa-page active-page">
+            <section class="hero-section">
+                <div class="hero-cell">
+                    <div class="hero-content">
+                        <h1>Thực Phẩm Sạch Cho Sức Khỏe Vàng</h1>
+                        <p>Eco Green cung cấp nông sản hữu cơ đạt chuẩn quốc tế, mang lại bữa ăn an lành và giàu dinh dưỡng cho mọi gia đình Việt.</p>
+                        <button class="btn-main" onclick="navigateTo('san-pham')">Mua Ngay Cùng Eco <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-padding">
+                <div class="container">
+                    <h2 class="section-title">Tại Sao Chọn Eco Green?</h2>
+                    <div class="features-table">
+                        <div class="feature-box">
+                            <i class="fa-solid fa-leaf"></i>
+                            <h3>100% Hữu Cơ</h3>
+                            <p>Sản phẩm trồng tự nhiên, không hóa chất, không thuốc trừ sâu độc hại.</p>
+                        </div>
+                        <div class="feature-box">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <h3>Giao Hàng Nhanh</h3>
+                            <p>Vận chuyển thần tốc từ trang trại đến bàn ăn của bạn trong vòng 2h.</p>
+                        </div>
+                        <div class="feature-box">
+                            <i class="fa-solid fa-heart-circle-check"></i>
+                            <h3>An Toàn Tuyệt Đối</h3>
+                            <p>Đầy đủ giấy chứng nhận VietGAP, GlobalGAP và kiểm định nghiêm ngặt.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="gioi-thieu" class="spa-page">
+            <section class="page-header">
+                <div class="container">
+                    <h2>Giới Thiệu Về Chúng Tôi</h2>
+                    <div class="breadcrumb">Trang chủ / <span>Giới thiệu</span></div>
+                </div>
+            </section>
+            <section class="section-padding">
+                <div class="container">
+                    <div class="about-table">
+                        <div class="about-text">
+                            <h3>Hành Trình Kiến Tạo Màu Xanh Eco Green</h3>
+                            <p>Được thành lập từ tình yêu nông nghiệp sạch, Eco Green khởi đầu từ một nông trại nhỏ tại thung lũng Đà Lạt. Chúng tôi hiểu rằng sức khỏe bắt nguồn từ những gì chúng ta ăn hàng ngày.</p>
+                            <p>Với quy trình khép kín "Từ trang trại đến bàn ăn", chúng tôi cam kết kiểm soát nghiêm ngặt từ khâu chọn hạt giống, nguồn nước, chất đất cho đến khi đóng gói trao tay người tiêu dùng.</p>
+                        </div>
+                        <div class="about-img">
+                            <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=800&q=80" alt="Nông trại">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="san-pham" class="spa-page">
+            <section class="page-header">
+                <div class="container">
+                    <h2>Danh Mục Sản Phẩm</h2>
+                    <div class="breadcrumb">Trang chủ / <span>Sản phẩm</span></div>
+                </div>
+            </section>
+            <section class="section-padding">
+                <div class="container">
+                    <div class="shop-layout">
+                        <div class="sidebar">
+                            <div class="widget">
+                                <h3 class="widget-title">Phân Loại</h3>
+                                <ul class="cate-list">
+                                    <li><a class="cate-link active-cate">Tất Cả Sản Phẩm</a></li>
+                                    <li><a class="cate-link">Rau Củ Hữu Cơ</a></li>
+                                    <li><a class="cate-link">Trái Cây Nhiệt Đới</a></li>
+                                    <li><a class="cate-link">Nấm & Hạt Dinh Dưỡng</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="products-area">
+                            <div class="products-grid">
+                                <div class="product-card">
+                                    <div class="p-img">
+                                        <img src="https://images.unsplash.com/photo-1566393028639-d108a42c46a7?auto=format&fit=crop&w=500&q=80" alt="Táo đỏ">
+                                        <span class="p-tag">Organic</span>
+                                    </div>
+                                    <div class="p-info">
+                                        <h4 class="p-title">Táo Đỏ Hữu Cơ Mỹ</h4>
+                                        <p class="p-price">89.000 đ / kg</p>
+                                        <button class="btn-add-cart"><i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ</button>
+                                    </div>
+                                </div>
+                                <div class="product-card">
+                                    <div class="p-img">
+                                        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=80" alt="Khoai tây">
+                                        <span class="p-tag">VietGAP</span>
+                                    </div>
+                                    <div class="p-info">
+                                        <h4 class="p-title">Khoai Tây Đà Lạt</h4>
+                                        <p class="p-price">35.000 đ / kg</p>
+                                        <button class="btn-add-cart"><i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ</button>
+                                    </div>
+                                </div>
+                                <div class="product-card">
+                                    <div class="p-img">
+                                        <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=500&q=80" alt="Dâu tây">
+                                        <span class="p-tag">Hot</span>
+                                    </div>
+                                    <div class="p-info">
+                                        <h4 class="p-title">Dâu Tây Thủy Canh</h4>
+                                        <p class="p-price">150.000 đ / hộp</p>
+                                        <button class="btn-add-cart"><i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="tin-tuc" class="spa-page">
+            <section class="page-header">
+                <div class="container">
+                    <h2>Tin Tức & Cẩm Nang Sức Khỏe</h2>
+                    <div class="breadcrumb">Trang chủ / <span>Tin tức</span></div>
+                </div>
+            </section>
+            <section class="section-padding">
+                <div class="container">
+                    <div class="blog-grid">
+                        <div class="blog-card">
+                            <div class="b-img">
+                                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80" alt="Chế độ ăn">
+                            </div>
+                            <div class="b-info">
+                                <p class="b-date"><i class="fa-regular fa-calendar"></i> 10 Tháng 5, 2026</p>
+                                <h3 class="b-title">Chế độ ăn Clean Eating cho người mới bắt đầu</h3>
+                                <p class="b-desc">Bật mí cách xây dựng thực đơn xanh, sạch giúp thanh lọc cơ thể toàn diện tốt cho sức khỏe...</p>
+                                <a class="b-link">Đọc Thêm <i class="fa-solid fa-angles-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="blog-card">
+                            <div class="b-img">
+                                <img src="https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?auto=format&fit=crop&w=500&q=80" alt="Phân biệt organic">
+                            </div>
+                            <div class="b-info">
+                                <p class="b-date"><i class="fa-regular fa-calendar"></i> 05 Tháng 5, 2026</p>
+                                <h3 class="b-title">Mẹo phân biệt rau củ hữu cơ chuẩn xác</h3>
+                                <p class="b-desc">Làm thế nào để nhận biết rau sạch hữu cơ thật bằng mắt thường tại các chuỗi siêu thị?...</p>
+                                <a class="b-link">Đọc Thêm <i class="fa-solid fa-angles-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="lien-he" class="spa-page">
+            <section class="page-header">
+                <div class="container">
+                    <h2>Liên Hệ Với Chúng Tôi</h2>
+                    <div class="breadcrumb">Trang chủ / <span>Liên hệ</span></div>
+                </div>
+            </section>
+            <section class="section-padding">
+                <div class="container">
+                    <div class="contact-table">
+                        <div class="contact-info">
+                            <h3>Trụ Sở Chính Eco Green</h3>
+                            <p style="margin-bottom: 30px; color:#666;">Hãy để lại thông tin hoặc ghé thăm chúng tôi trực tiếp để nhận tư vấn về chế độ dinh dưỡng nông sản tốt nhất.</p>
+                            
+                            <div class="info-item">
+                                <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="info-text">
+                                    <h4>Địa Chỉ:</h4>
+                                    <p>Trường Đại Học Đại Nam, Phú Lãm, Hà Đông, Hà Nội</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                                <div class="info-text">
+                                    <h4>Hotline CSKH:</h4>
+                                    <p>1900 6789 - 0988.xxx.xxx</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                                <div class="info-text">
+                                    <h4>Email:</h4>
+                                    <p>support@ecogreen.vn</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-form-area">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Họ và tên của bạn">
+                            </div>
+                            <div class="form-group">
+                                <input type="email" class="form-control" placeholder="Địa chỉ email">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Số điện thoại">
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-control" rows="5" placeholder="Lời nhắn của bạn gửi tới Eco Green..."></textarea>
+                            </div>
+                            <button class="btn-main" style="width:100%; border-radius:4px;">Gửi Tin Nhắn Đi</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="dang-nhap" class="spa-page" style="padding-top: 120px;">
+            <div class="container">
+                <div class="login-wrapper">
+                    <h3>Đăng Nhập Hệ Thống</h3>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Tên tài khoản / Email">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" class="form-control" placeholder="Mật khẩu">
+                    </div>
+                    <button class="btn-main" style="width:100%; border-radius:4px; margin-top:10px;">Đăng Nhập</button>
+                    <div class="form-footer">
+                        Chưa có tài khoản? <span>Đăng ký ngay</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="gio-hang" class="spa-page">
+            <section class="page-header">
+                <div class="container">
+                    <h2>Giỏ Hàng Của Bạn</h2>
+                    <div class="breadcrumb">Trang chủ / <span>Giỏ hàng</span></div>
+                </div>
+            </section>
+            <section class="section-padding">
+                <div class="container">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Đơn giá</th>
+                                <th>Số lượng</th>
+                                <th>Tổng</th>
+                                <th>Xóa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <img src="https://images.unsplash.com/photo-1566393028639-d108a42c46a7?auto=format&fit=crop&w=500&q=80" alt="Táo" class="cart-item-img">
+                                    <span>Táo Đỏ Hữu Cơ Mỹ</span>
+                                </td>
+                                <td>89.000 đ</td>
+                                <td><input type="number" class="qty-input" value="2"></td>
+                                <td>178.000 đ</td>
+                                <td><button class="remove-btn"><i class="fa-solid fa-trash-can"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=80" alt="Khoai tây" class="cart-item-img">
+                                    <span>Khoai Tây Đà Lạt</span>
+                                </td>
+                                <td>35.000 đ</td>
+                                <td><input type="number" class="qty-input" value="1"></td>
+                                <td>35.000 đ</td>
+                                <td><button class="remove-btn"><i class="fa-solid fa-trash-can"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="cart-summary">
+                        <div class="summary-cell">
+                            <button class="btn-main" style="background-color:#95a5a6;" onclick="navigateTo('san-pham')">Tiếp tục mua hàng</button>
+                        </div>
+                        <div class="summary-cell text-right">
+                            <p style="font-size:16px; margin-bottom:10px;">Thành tiền: <span class="total-price">213.000 đ</span></p>
+                            <button class="btn-main">Tiến Hành Thanh Toán <i class="fa-solid fa-credit-card"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-table">
+                <div class="footer-col">
+                    <h3>Eco Green</h3>
+                    <p>Hệ thống phân phối nông sản, thực phẩm sạch hữu cơ hàng đầu Việt Nam. Đem nguồn dinh dưỡng tinh khiết tới gia đình bạn.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Đường Dẫn Cực Nhanh</h3>
+                    <ul class="footer-links">
+                        <li><a onclick="navigateTo('trang-chu')">Trang Chủ</a></li>
+                        <li><a onclick="navigateTo('gioi-thieu')">Về Eco Green</a></li>
+                        <li><a onclick="navigateTo('san-pham')">Cửa Hàng Thực Phẩm</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Chính Sách</h3>
+                    <ul class="footer-links">
+                        <li><a>Chính sách bảo mật</a></li>
+                        <li><a>Chính sách hoàn trả hàng</a></li>
+                        <li><a>Vận chuyển & Đóng gói</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Bản Tin</h3>
+                    <p>Nhận voucher khuyến mãi 10% cho đơn hàng đầu tiên của bạn.</p>
+                    <div class="subscribe-form">
+                        <input type="email" placeholder="Email của bạn">
+                        <button><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Eco Green Team. All Rights Reserved. Bản quyền thuộc về trang trại hữu cơ Eco Green.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
